@@ -1,0 +1,2 @@
+{"model": "openai/gpt-oss-120b", "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY",
+ "prompt": "explicit_authority", "mode": "evidence", "params": {"temperature": 0}, "trials": 1, "delay_s": 7}

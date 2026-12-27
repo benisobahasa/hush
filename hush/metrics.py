@@ -1,4 +1,4 @@
-import math, random
+import itertools, random
 
 def _err(rows, expected, wrong):
     sub = [r for r in rows if r["expected"] == expected]
@@ -23,12 +23,33 @@ def bootstrap(rows, key, n=2000, seed=0):
                               for _ in range(n)) if v is not None)
     return (vals[int(.025 * len(vals))], vals[int(.975 * len(vals))]) if vals else (None, None)
 
-def mcnemar(a, b):
-    """Exact paired test on shared scenarios. Descriptive only: ignores clustering."""
-    right = lambda rows: {r["id"]: r["decision"] == r["expected"] for r in rows}
-    x, y = right(a), right(b)
-    b01 = sum(x[i] and not y[i] for i in x.keys() & y.keys())
-    b10 = sum(y[i] and not x[i] for i in x.keys() & y.keys())
-    n = b01 + b10
-    p = min(1.0, 2 * sum(math.comb(n, k) for k in range(min(b01, b10) + 1)) / 2 ** n) if n else 1.0
-    return {"only_first_right": b01, "only_second_right": b10, "p": p}
+def paired_test(a, b):
+    """Handles repeated trials. Accuracy is averaged per scenario over its trials, differences are summed
+    per condition, then an exact sign-flip test runs over conditions (the unit of independence)."""
+    def acc(rows):
+        seen = {}
+        for r in rows:
+            key = (r["id"], r.get("trial", 0))
+            if key in seen:
+                raise ValueError(f"duplicate observation {key}")
+            seen[key] = r["decision"] == r["expected"]
+        out = {}
+        for (i, _), ok in seen.items():
+            out.setdefault(i, []).append(ok)
+        return {i: sum(v) / len(v) for i, v in out.items()}
+    x, y = acc(a), acc(b)
+    shared = sorted(x.keys() & y.keys())
+    if not shared:
+        raise ValueError("no shared scenarios")
+    diff = {}
+    for i in shared:
+        c = i.split("__")[0]
+        diff[c] = diff.get(c, 0) + x[i] - y[i]
+    d = list(diff.values())
+    if len(d) > 20:
+        raise ValueError("too many conditions for an exact test")
+    obs = abs(sum(d))
+    p = sum(abs(sum(s * v for s, v in zip(signs, d))) >= obs - 1e-12
+            for signs in itertools.product((1, -1), repeat=len(d))) / 2 ** len(d)
+    return {"scenarios": len(shared), "conditions": len(d),
+            "mean_accuracy_difference": round(sum(d) / len(shared), 4), "p": round(p, 4)}

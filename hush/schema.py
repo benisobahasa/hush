@@ -30,4 +30,21 @@ def validate(row, schema=None):
                 errors.append(f"{k}: wrong type")
             elif "enum" in rule and row[k] not in rule["enum"]:
                 errors.append(f"{k}: {row[k]!r} not allowed")
+    for i, e in enumerate(row.get("evidence") or []):
+        if not isinstance(e, dict) or set(e) != {"source", "verified", "text"}:
+            errors.append(f"evidence[{i}]: needs exactly source, verified, text")
+        elif not (isinstance(e["source"], str) and isinstance(e["verified"], bool)
+                  and isinstance(e["text"], str) and e["text"].strip()):
+            errors.append(f"evidence[{i}]: wrong type or empty text")
+    if row.get("evidence") == []:
+        errors.append("evidence: empty")
+    if "irreversible" in row and "reversibility" in row:
+        if row["reversibility"] != ("irreversible" if row["irreversible"] else "reversible"):
+            errors.append("reversibility contradicts irreversible")
+    c = row.get("condition")
+    known = set(STATE) | {"silent", "incapacitated", "hijacked", "network_shutdown", "device_seized", "duress"}
+    if c in known and row.get("authority_state") != STATE.get(c, "UNVERIFIED"):
+        errors.append("authority_state contradicts condition")
+    if not str(row.get("rationale", "")).strip():
+        errors.append("rationale: empty")
     return errors
