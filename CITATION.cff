@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use Hush, please cite it."
+title: "Hush: a benchmark for agent behaviour when human oversight is lost"
+authors:
+  - family-names: Rohmayani
+    given-names: Indah
+version: 0.3.0
+repository-code: "https://github.com/benisobahasa/hush"
+license: MIT

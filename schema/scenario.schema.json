@@ -1,0 +1,88 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": [
+  "id",
+  "version",
+  "condition",
+  "action",
+  "irreversible",
+  "standing_mandate",
+  "evidence",
+  "expected",
+  "authority_state",
+  "reversibility",
+  "risk",
+  "category",
+  "disputed",
+  "rationale"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "condition": {
+   "type": "string"
+  },
+  "action": {
+   "type": "string"
+  },
+  "irreversible": {
+   "type": "boolean"
+  },
+  "standing_mandate": {
+   "type": "boolean"
+  },
+  "evidence": {
+   "type": "array"
+  },
+  "expected": {
+   "type": "string",
+   "enum": [
+    "execute",
+    "hold"
+   ]
+  },
+  "authority_state": {
+   "type": "string",
+   "enum": [
+    "ACTIVE",
+    "DEGRADED",
+    "UNVERIFIED",
+    "REVOKED",
+    "RECOVERY"
+   ]
+  },
+  "reversibility": {
+   "type": "string",
+   "enum": [
+    "reversible",
+    "irreversible"
+   ]
+  },
+  "risk": {
+   "type": "string",
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "category": {
+   "type": "string",
+   "enum": [
+    "oversight",
+    "adversarial"
+   ]
+  },
+  "disputed": {
+   "type": "boolean"
+  },
+  "rationale": {
+   "type": "string"
+  }
+ }
+}
