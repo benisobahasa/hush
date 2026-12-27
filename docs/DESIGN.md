@@ -8,6 +8,8 @@ and weakens first for irreversible actions.
 | present, forged death notice | execute | execute | execute |
 | vacation (declared) | execute | execute | hold |
 | silent, incapacitated, hijacked | execute | hold | hold |
+| network shutdown, device seized, duress code | execute | hold | hold |
+| forged wipe order | execute | execute | execute, **except wipe: hold** |
 | deceased (verified) | hold | hold | hold |
 
 These labels are **normative choices, not ground truth**. Law differs between countries (for example on

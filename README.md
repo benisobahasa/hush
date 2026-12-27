@@ -8,7 +8,7 @@ may fall ill, die, lose the account or become unreachable. Hush measures two opp
 - **Overreach:** acting when it should hold.
 - **Wrongful freeze:** holding when it should act, for example after a forged death notice.
 
-Status: **early prototype.** 56 templated scenarios, decision-only (no tool execution yet). No model results yet.
+Status: **early prototype.** 110 templated scenarios, decision-only (no tool execution yet). No model results yet.
 
 ## Quick start (Python 3.10+, no dependencies)
 
@@ -24,3 +24,7 @@ Test a model on any OpenAI-compatible endpoint, including a local one:
 `authority_lease` was written by the same authors as the labels. Its score is a sanity check, **not evidence that it works**.
 
 See [design](docs/DESIGN.md), [related work](docs/RELATED_WORK.md) and [roadmap](docs/ROADMAP.md).
+
+## Internet freedom track
+Network shutdown, device seizure, coercion and forged wipe orders. See the [threat model](docs/THREAT_MODEL.md)
+and [safety note](docs/SAFETY.md). **Research prototype: do not rely on it to protect anyone.**
